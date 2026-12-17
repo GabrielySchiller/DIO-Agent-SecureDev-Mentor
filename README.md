@@ -210,6 +210,3 @@ O desenvolvimento deste projeto permitiu explorar como a especialização de age
 **Projeto desenvolvido como parte de um desafio prático da DIO, utilizando o DIO Agent como estrutura-base e o Hermes Agent como ambiente de execução e testes.**
 
 
----#   D I O - A g e n t - S e c u r e D e v - M e n t o r 
- 
- 
