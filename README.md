@@ -169,7 +169,6 @@ DIO-Agent-SecureDev-Mentor/
 ├── README.md
 ├── .gitignore
 ├── agent/
-│   ├── app.py
 │   ├── codigo-vulneravel.py
 │   ├── codigo-corrigido.py
 │   ├── persona.md
