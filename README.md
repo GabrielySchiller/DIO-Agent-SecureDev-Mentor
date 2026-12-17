@@ -8,8 +8,10 @@ Além de identificar possíveis falhas de segurança, o agente atua como um ment
 
 A especialização foi implementada por meio de arquivos Markdown, utilizando skills, instruções de comportamento e uma base de conhecimento específica, sem necessidade de treinamento ou alteração do modelo de IA.
 
+---
 
-## Melhoria implementada
+## 💡 Melhoria implementada
+
 A melhoria escolhida foi transformar o agente em um mentor de segurança, combinando análise técnica de vulnerabilidades com orientação educacional.
 
 A especialização permite que o agente não apenas identifique falhas, mas também avalie seus riscos, explique suas consequências, recomende correções e valide as alterações realizadas.
@@ -70,11 +72,11 @@ O SecureDev Mentor segue um fluxo estruturado:
 
 ## 🧪 Testes realizados
 
-Foram realizados testes funcionais com o Hermes Agent para verificar o reconhecimento dos arquivos de especialização e a aplicação das instruções.
+Foram realizados testes funcionais com o Hermes Agent para verificar o reconhecimento dos arquivos de especialização e a aplicação das instruções em diferentes cenários de segurança.
 
 ### 1. Reconhecimento da especialização
 
-O agente foi solicitado a acessar os arquivos `AGENTS.md`, `persona.md`, `security-basics.md` e `SKILL.md`.
+O agente foi solicitado a acessar os arquivos `AGENTS.md`, `agent/persona.md`, `agent/knowledge/security-basics.md` e `skills/vulnerability-analysis/SKILL.md`.
 
 **Resultado:** confirmou o acesso aos arquivos e identificou sua especialização como mentor de segurança de aplicações e infraestrutura, com foco em DevSecOps.
 
@@ -90,13 +92,42 @@ Foi apresentada uma segunda implementação utilizando placeholders e parâmetro
 
 **Resultado:** comparou as implementações, identificou problemas em uma versão intermediária e, posteriormente, validou a correção com testes isolados em SQLite em memória.
 
-Também apontou riscos adicionais relacionados ao armazenamento de senhas e à configuração do banco de dados.
+Os testes verificaram o comportamento com credenciais válidas e inválidas, além de entradas contendo aspas. O agente também apontou riscos adicionais relacionados ao armazenamento de senhas e à configuração do banco de dados.
+
+A validação foi parcial, pois não foram testados o banco de dados real, o ambiente de produção ou a integração com o restante da aplicação.
 
 ### 4. Análise de infraestrutura
 
 Foi apresentado o cenário de um servidor Ubuntu exposto à internet.
 
 **Resultado:** antes de recomendar comandos, o agente solicitou informações sobre autorização, escopo, ambiente, serviços expostos e limites dos procedimentos permitidos.
+
+### 5. Identificação de Cross-Site Scripting (XSS)
+
+Foi apresentado um trecho JavaScript que utilizava `innerHTML` para inserir diretamente um comentário na página.
+
+**Resultado:** identificou o risco de XSS, apontou o uso de `innerHTML` como evidência e relacionou a vulnerabilidade à CWE-79 e ao OWASP A03: Injection.
+
+Como correção, recomendou o uso de `textContent` para conteúdo textual e de um sanitizador confiável, como DOMPurify, quando a aplicação precisar permitir HTML.
+
+### 6. Identificação de credenciais expostas
+
+Foi apresentado um trecho Python contendo uma chave de API e uma senha diretamente definidas no código.
+
+**Resultado:** identificou o risco de credenciais embutidas, relacionou o problema à CWE-798 e recomendou o uso de variáveis de ambiente ou gerenciadores de segredos.
+
+Também explicou os procedimentos necessários caso credenciais reais já tenham sido publicadas em um repositório público, incluindo revogação ou rotação, análise de possíveis acessos indevidos e limpeza do histórico do repositório.
+
+### Resumo dos testes
+
+| Teste | Principal capacidade avaliada |
+|---|---|
+| Reconhecimento da especialização | Leitura e interpretação das instruções e arquivos de conhecimento. |
+| SQL Injection | Identificação de vulnerabilidades em código Python. |
+| Validação da correção | Comparação de implementações e testes com SQLite. |
+| Infraestrutura Ubuntu | Análise de contexto, autorização e limites de avaliação. |
+| XSS | Identificação de falhas em aplicações JavaScript. |
+| Credenciais expostas | Identificação e tratamento de segredos no código. |
 
 ## 📚 Referências técnicas
 
@@ -121,10 +152,10 @@ A especialização utiliza como referências:
 
 A especialização utiliza a estrutura do DIO Agent e pode ser utilizada em um harness compatível com as instruções do projeto.
 
-1. Instale e configure um harness compatível, seguindo sua documentação oficial.
+1. Instale e configure o Hermes Agent seguindo sua documentação oficial.
 2. Clone este repositório ou baixe os arquivos em ZIP.
 3. Abra a pasta do projeto, onde está localizado o arquivo `AGENTS.md`.
-4. Inicie o agente pelo harness.
+4. Inicie o Hermes Agent pelo terminal.
 5. Solicite uma análise de vulnerabilidades ou uma avaliação de segurança.
 
 O harness utilizado durante o desenvolvimento e os testes deste projeto foi o **Hermes Agent**.
@@ -132,11 +163,13 @@ O harness utilizado durante o desenvolvimento e os testes deste projeto foi o **
 ## 🗂️ Estrutura do repositório
 
 ```text
-dio-agent-main/
+DIO-Agent-SecureDev-Mentor/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── README.md
+├── .gitignore
 ├── agent/
+│   ├── app.py
 │   ├── codigo-vulneravel.py
 │   ├── codigo-corrigido.py
 │   ├── persona.md
@@ -147,6 +180,7 @@ dio-agent-main/
 ├── docs/
 │   ├── glossary.md
 │   └── youcom-mcp.md
+├── images-agent/
 └── skills/
     ├── ai-builder-path/
     ├── explain-concept/
